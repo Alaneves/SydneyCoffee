@@ -7,7 +7,14 @@ namespace SydneyCoffee
         static void Main(string[] args)
         {
             // Declaring N and allocating a value
-            int n = 2;
+            int n;
+
+Console.Write("Enter number of customers: ");
+
+while (!int.TryParse(Console.ReadLine(), out n) || n < 1)
+{
+    Console.Write("Invalid input. Enter a positive number: ");
+}
 
             // declaring arrays to store data
             String[] name = new string[n];
@@ -57,7 +64,13 @@ namespace SydneyCoffee
                 }
 
                 Console.Write("Enter yes/no to indicate whesther you are a reseller: ");
-                reseller[i] = Console.ReadLine();
+                reseller[i] = Console.ReadLine().Trim().ToLower();
+
+while (reseller[i] != "yes" && reseller[i] != "no")
+{
+    Console.Write("Invalid input. Enter yes or no: ");
+    reseller[i] = Console.ReadLine().Trim().ToLower();
+}
 
                 if (reseller[i] == "yes")
                 {
